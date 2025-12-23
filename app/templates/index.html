@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}Ola Electric - Future of Mobility{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1>⚡ Welcome to Ola Electric</h1>
+        <p>India's Leading Electric Scooter Platform</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('ai_recommend.index') }}" class="btn-primary">
+                <i class="fas fa-robot"></i> Get AI Recommendation
+            </a>
+            <a href="{{ url_for('main.ar_preview') }}" class="btn-secondary">
+                <i class="fas fa-cube"></i> View in AR
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <h2>Explore Our Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-robot"></i>
+                <h3>AI Recommendation</h3>
+                <p>Get personalized scooter recommendations based on your budget, daily travel, and preferences using advanced AI.</p>
+                <a href="{{ url_for('ai_recommend.index') }}">Try Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>Real-Time Telemetry</h3>
+                <p>Monitor your scooter's battery, speed, temperature, and location in real-time with IoT integration.</p>
+                <a href="{{ url_for('main.vehicles') }}">View Dashboard <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-charging-station"></i>
+                <h3>Charging Stations</h3>
+                <p>Find 200+ charging stations across India with real-time availability and book your charging slot.</p>
+                <a href="{{ url_for('charging.index') }}">Find Stations <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-cube"></i>
+                <h3>AR Preview</h3>
+                <p>Experience your dream scooter in 3D/AR. Rotate, zoom, and change colors in real-time.</p>
+                <a href="{{ url_for('main.ar_preview') }}">Launch AR <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-calculator"></i>
+                <h3>Cost Simulator</h3>
+                <p>Calculate your savings compared to petrol scooters. See ROI, running costs, and payback period.</p>
+                <a href="{{ url_for('main.cost_simulator') }}">Calculate Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Blockchain Warranty</h3>
+                <p>Your warranty records are stored on blockchain for transparency and tamper-proof verification.</p>
+                <a href="{{ url_for('main.my_warranties') }}">View Records <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>10M+</h3>
+                <p>Scooters Sold</p>
+            </div>
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>Charging Stations</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Service Centers</p>
+            </div>
+            <div class="stat-item">
+                <h3>300+</h3>
+                <p>Cities Covered</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Models Section -->
+<section class="features-section">
+    <div class="container">
+        <h2>Our Models</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-motorcycle"></i>
+                <h3>Ola S1 Pro</h3>
+                <p><strong>₹1,49,999</strong></p>
+                <p>🔋 181 km range | ⚡ 116 km/h top speed</p>
+                <p>Ultimate performance for speed enthusiasts</p>
+                <a href="{{ url_for('ai_recommend.index') }}">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-motorcycle"></i>
+                <h3>Ola S1 Air</h3>
+                <p><strong>₹1,19,999</strong></p>
+                <p>🔋 101 km range | ⚡ 90 km/h top speed</p>
+                <p>Perfect balance of value and performance</p>
+                <a href="{{ url_for('ai_recommend.index') }}">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-motorcycle"></i>
+                <h3>Ola S1 X</h3>
+                <p><strong>₹89,999</strong></p>
+                <p>🔋 151 km range | ⚡ 85 km/h top speed</p>
+                <p>Best budget option with great range</p>
+                <a href="{{ url_for('ai_recommend.index') }}">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

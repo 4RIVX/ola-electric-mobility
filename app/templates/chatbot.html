@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - Ola Electric</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0A0A0A;
+            color: #00FF88;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 900px;
+            height: 90vh;
+            max-height: 700px;
+            background: #1A1A1A;
+            border-radius: 20px;
+            border: 2px solid #00FF88;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #00FF88, #00CC6A);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #000;
+        }
+
+        .chat-header .logo {
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        .chat-header .title {
+            flex: 1;
+        }
+
+        .chat-header .title h1 {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .chat-header .title .status {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        #chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #0A0A0A;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #chatbot-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #chatbot-messages::-webkit-scrollbar-track {
+            background: #1A1A1A;
+        }
+
+        #chatbot-messages::-webkit-scrollbar-thumb {
+            background: #00FF88;
+            border-radius: 4px;
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 16px;
+            max-width: 75%;
+            animation: slideIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #00FF88, #00CC6A);
+            color: #000;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+
+        .bot-message {
+            background: #1A1A1A;
+            color: #00FF88;
+            border: 1px solid #00FF88;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .message p {
+            margin: 0;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .message-time {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .typing-indicator {
+            background: #1A1A1A;
+            border: 1px solid #00FF88;
+            padding: 12px 16px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .typing-indicator .dots {
+            display: inline-block;
+            width: 8px;
+            animation: blink 1.4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 20% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            background: #1A1A1A;
+            border-top: 2px solid #00FF88;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        #chatbot-input {
+            flex: 1;
+            background: #0A0A0A;
+            border: 2px solid #00FF88;
+            color: #00FF88;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        #chatbot-input:focus {
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            border-color: #FFF;
+        }
+
+        #chatbot-input::placeholder {
+            color: #888888;
+        }
+
+        #chatbot-send {
+            background: linear-gradient(135deg, #00FF88, #00CC6A);
+            color: #000;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        #chatbot-send:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.6);
+        }
+
+        #chatbot-send:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .chat-container {
+                height: 100vh;
+                max-height: none;
+                border-radius: 0;
+                border: none;
+            }
+
+            .message {
+                max-width: 85%;
+            }
+
+            .chat-header .logo {
+                font-size: 24px;
+            }
+
+            .chat-header .title h1 {
+                font-size: 16px;
+            }
+
+            #chatbot-send {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+
+        /* Welcome message styling */
+        .welcome-message {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="logo">⚡</div>
+            <div class="title">
+                <h1>Ola Electric AI Assistant</h1>
+                <div class="status">● Online • Premium Support</div>
+            </div>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chatbot-messages">
+            <div class="welcome-message">
+                <p>💚 Your AI assistant is ready to help!</p>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-container">
+            <input 
+                type="text" 
+                id="chatbot-input" 
+                placeholder="Ask about models, prices, features, charging..."
+                autocomplete="off"
+            >
+            <button id="chatbot-send">Send ⚡</button>
+        </div>
+    </div>
+
+    <!-- Link to your chatbot.js file -->
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

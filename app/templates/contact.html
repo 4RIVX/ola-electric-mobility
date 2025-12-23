@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Ola Electric{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <h1><i class="fas fa-phone"></i> Contact Us</h1>
+        <p>We're here to help 24/7</p>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Call Us</h3>
+                    <p style="font-size: 20px; color: var(--primary-green); font-weight: 700; margin: 20px 0;">1800-123-4567</p>
+                    <p>24/7 Customer Support</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p style="font-size: 18px; color: var(--primary-green); font-weight: 700; margin: 20px 0;">support@olaelectric.com</p>
+                    <p>We'll respond within 24 hours</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p style="font-size: 20px; color: var(--primary-green); font-weight: 700; margin: 20px 0;">+91-9876543210</p>
+                    <p>Quick responses</p>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="margin-top: 40px; padding: 50px 40px;">
+                <h2 style="text-align: center; margin-bottom: 40px;">Send us a Message</h2>
+                
+                <form style="max-width: 600px; margin: 0 auto;">
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">Name</label>
+                        <input type="text" placeholder="Your name" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">Email</label>
+                        <input type="email" placeholder="your@email.com" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">Phone</label>
+                        <input type="tel" placeholder="+91 1234567890" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">Subject</label>
+                        <select style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                            <option>General Inquiry</option>
+                            <option>Sales</option>
+                            <option>Service</option>
+                            <option>Technical Support</option>
+                            <option>Feedback</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 30px;">
+                        <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">Message</label>
+                        <textarea placeholder="Your message..." rows="5" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%;" onclick="event.preventDefault(); alert('Message sent! We will contact you soon.');">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+            
+            <div class="feature-card" style="margin-top: 40px; text-align: center;">
+                <h3 style="margin-bottom: 20px;">Visit Our Headquarters</h3>
+                <p style="font-size: 16px; color: var(--text-white); margin-bottom: 10px;">Ola Electric Mobility Pvt Ltd</p>
+                <p style="color: var(--text-gray);">Plot No. 1, Electronics City Phase 1</p>
+                <p style="color: var(--text-gray);">Bangalore, Karnataka 560100</p>
+                <p style="color: var(--text-gray); margin-top: 20px;"><i class="fas fa-clock"></i> Monday - Saturday: 9:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

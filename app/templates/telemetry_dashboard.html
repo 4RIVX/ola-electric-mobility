@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Telemetry Dashboard - Ola Electric{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <h1><i class="fas fa-chart-line"></i> Real-Time Telemetry</h1>
+        <p>Live vehicle data and analytics</p>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="feature-card" style="padding: 40px; margin-bottom: 30px;">
+                <h2 style="margin-bottom: 30px;">Live Metrics</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div style="text-align: center; padding: 25px; background: var(--black); border-radius: 12px; border: 1px solid var(--border-color);">
+                        <i class="fas fa-battery-full" style="font-size: 36px; color: var(--primary-green); margin-bottom: 15px;"></i>
+                        <h3 style="color: var(--text-white); margin-bottom: 8px;">Battery</h3>
+                        <h2 style="color: var(--primary-green); margin: 0;">85%</h2>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: var(--black); border-radius: 12px; border: 1px solid var(--border-color);">
+                        <i class="fas fa-tachometer-alt" style="font-size: 36px; color: var(--primary-green); margin-bottom: 15px;"></i>
+                        <h3 style="color: var(--text-white); margin-bottom: 8px;">Speed</h3>
+                        <h2 style="color: var(--primary-green); margin: 0;">45 km/h</h2>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: var(--black); border-radius: 12px; border: 1px solid var(--border-color);">
+                        <i class="fas fa-thermometer-half" style="font-size: 36px; color: var(--primary-green); margin-bottom: 15px;"></i>
+                        <h3 style="color: var(--text-white); margin-bottom: 8px;">Temperature</h3>
+                        <h2 style="color: var(--primary-green); margin: 0;">42°C</h2>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: var(--black); border-radius: 12px; border: 1px solid var(--border-color);">
+                        <i class="fas fa-road" style="font-size: 36px; color: var(--primary-green); margin-bottom: 15px;"></i>
+                        <h3 style="color: var(--text-white); margin-bottom: 8px;">Range</h3>
+                        <h2 style="color: var(--primary-green); margin: 0;">154 km</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="padding: 40px;">
+                <h2 style="margin-bottom: 30px;">Historical Data</h2>
+                
+                <div style="background: var(--black); padding: 40px; border-radius: 12px; text-align: center;">
+                    <i class="fas fa-chart-area" style="font-size: 64px; color: var(--primary-green); margin-bottom: 20px;"></i>
+                    <h3 style="color: var(--text-white); margin-bottom: 15px;">Chart Visualization</h3>
+                    <p style="color: var(--text-gray);">Battery level, speed, and temperature trends over time</p>
+                    <p style="color: var(--text-gray); margin-top: 20px;">(Chart visualization requires Chart.js integration)</p>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <a href="{{ url_for('main.vehicle_detail', vehicle_id=1) }}" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Vehicle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

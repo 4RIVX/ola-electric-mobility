@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Community - Ola Electric{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <h1><i class="fas fa-users"></i> Community Forum</h1>
+        <p>Connect with Ola Electric owners worldwide</p>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <h2>Popular Discussions</h2>
+        
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="feature-card" style="text-align: left; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <i class="fas fa-comments" style="font-size: 36px;"></i>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 10px;">Best charging practices for S1 Pro?</h3>
+                        <p style="margin-bottom: 10px;">Discussion on battery maintenance and charging tips...</p>
+                        <div style="display: flex; gap: 20px; font-size: 14px; color: var(--text-gray);">
+                            <span><i class="fas fa-user"></i> Rajesh Kumar</span>
+                            <span><i class="fas fa-comment"></i> 24 replies</span>
+                            <span><i class="fas fa-clock"></i> 2 hours ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="text-align: left; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <i class="fas fa-comments" style="font-size: 36px;"></i>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 10px;">Mumbai to Pune road trip experience</h3>
+                        <p style="margin-bottom: 10px;">Sharing my first long distance trip on S1 Air...</p>
+                        <div style="display: flex; gap: 20px; font-size: 14px; color: var(--text-gray);">
+                            <span><i class="fas fa-user"></i> Priya Sharma</span>
+                            <span><i class="fas fa-comment"></i> 18 replies</span>
+                            <span><i class="fas fa-clock"></i> 5 hours ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="text-align: left; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <i class="fas fa-comments" style="font-size: 36px;"></i>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 10px;">Accessories recommendations for S1 X</h3>
+                        <p style="margin-bottom: 10px;">What are the must-have accessories?</p>
+                        <div style="display: flex; gap: 20px; font-size: 14px; color: var(--text-gray);">
+                            <span><i class="fas fa-user"></i> Amit Patel</span>
+                            <span><i class="fas fa-comment"></i> 32 replies</span>
+                            <span><i class="fas fa-clock"></i> 1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% if current_user.is_authenticated %}
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn-primary" onclick="alert('Create post feature coming soon!')">
+                    <i class="fas fa-plus"></i> Create New Post
+                </button>
+            </div>
+            {% else %}
+            <div style="text-align: center; margin-top: 40px; padding: 30px; background: var(--dark-gray); border-radius: 12px;">
+                <p style="color: var(--text-gray); margin-bottom: 20px;">Login to join the discussion</p>
+                <a href="{{ url_for('auth.login') }}" class="btn-primary">Login Now</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

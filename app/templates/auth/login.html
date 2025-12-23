@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Ola Electric{% endblock %}
+
+{% block content %}
+<section class="hero-section" style="padding: 60px 20px;">
+    <div class="container">
+        <div style="max-width: 500px; margin: 0 auto;">
+            <div class="feature-card" style="padding: 50px 40px;">
+                <h1 style="text-align: center; margin-bottom: 10px;"><i class="fas fa-sign-in-alt"></i> Login</h1>
+                <p style="text-align: center; color: var(--text-gray); margin-bottom: 40px;">Welcome back to Ola Electric</p>
+                
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div style="padding: 15px; margin-bottom: 20px; border-radius: 8px; background: rgba(255, 68, 68, 0.1); border-left: 4px solid #ff4444; color: #ff4444;">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <form method="POST" action="{{ url_for('auth.login') }}">
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input type="email" name="email" required placeholder="your@email.com" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" name="password" required placeholder="Enter your password" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: var(--text-gray); cursor: pointer;">
+                            <input type="checkbox" name="remember" style="width: 18px; height: 18px;">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="{{ url_for('auth.forgot_password') }}" style="color: var(--primary-green); font-size: 14px;">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%; padding: 16px; font-size: 17px;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border-color);">
+                    <p style="color: var(--text-gray); margin-bottom: 15px;">Don't have an account?</p>
+                    <a href="{{ url_for('auth.register') }}" class="btn-secondary" style="display: inline-block; padding: 12px 30px;">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

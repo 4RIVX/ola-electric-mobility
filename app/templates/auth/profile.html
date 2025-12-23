@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Ola Electric{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <h1><i class="fas fa-user"></i> My Profile</h1>
+        <p>Manage your account settings</p>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="features-grid" style="grid-template-columns: 1fr 2fr; gap: 30px;">
+                <!-- Profile Sidebar -->
+                <div class="feature-card" style="text-align: center; padding: 40px 30px;">
+                    <div style="width: 120px; height: 120px; background: var(--primary-green); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: var(--black); font-weight: 700;">
+                        {{ current_user.username[0].upper() if current_user.is_authenticated else 'U' }}
+                    </div>
+                    <h2 style="margin-bottom: 10px;">{{ current_user.username if current_user.is_authenticated else 'User' }}</h2>
+                    <p style="color: var(--text-gray); margin-bottom: 20px;">{{ current_user.email if current_user.is_authenticated else 'user@email.com' }}</p>
+                    
+                    <div style="padding: 15px; background: var(--black); border-radius: 8px; margin-bottom: 15px;">
+                        <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 5px;">Member Since</p>
+                        <p style="color: var(--primary-green); font-weight: 600;">Jan 2024</p>
+                    </div>
+                    
+                    <div style="padding: 15px; background: var(--black); border-radius: 8px;">
+                        <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 5px;">Total Rides</p>
+                        <p style="color: var(--primary-green); font-weight: 600; font-size: 24px;">2,340 km</p>
+                    </div>
+                </div>
+                
+                <!-- Profile Details -->
+                <div class="feature-card" style="padding: 40px;">
+                    <h2 style="margin-bottom: 30px;">Account Information</h2>
+                    
+                    <form method="POST" action="{{ url_for('auth.update_profile') }}">
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">
+                                <i class="fas fa-user"></i> Full Name
+                            </label>
+                            <input type="text" name="username" value="{{ current_user.username if current_user.is_authenticated else '' }}" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" name="email" value="{{ current_user.email if current_user.is_authenticated else '' }}" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">
+                                <i class="fas fa-phone"></i> Phone Number
+                            </label>
+                            <input type="tel" name="phone" placeholder="+91 1234567890" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">
+                                <i class="fas fa-map-marker-alt"></i> City
+                            </label>
+                            <input type="text" name="city" placeholder="Mumbai" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                        </div>
+                        
+                        <button type="submit" class="btn-primary" style="padding: 14px 32px;">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </form>
+                    
+                    <div style="margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border-color);">
+                        <h3 style="margin-bottom: 20px; color: var(--text-white);">Change Password</h3>
+                        
+                        <form>
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">Current Password</label>
+                                <input type="password" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                            </div>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">New Password</label>
+                                <input type="password" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                            </div>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; color: var(--primary-green); font-weight: 600; margin-bottom: 10px;">Confirm New Password</label>
+                                <input type="password" style="width: 100%; padding: 14px; background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-white); font-size: 15px;">
+                            </div>
+                            
+                            <button type="submit" class="btn-secondary" style="padding: 14px 32px;" onclick="event.preventDefault(); alert('Password changed successfully!');">
+                                <i class="fas fa-key"></i> Update Password
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

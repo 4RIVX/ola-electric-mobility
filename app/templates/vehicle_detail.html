@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Vehicle Details - Ola Electric{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <h1><i class="fas fa-motorcycle"></i> Vehicle Details</h1>
+        <p>MH-12-AB-1234 • Ola S1 Pro</p>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <div class="feature-card">
+                    <i class="fas fa-battery-three-quarters" style="font-size: 52px; color: #4CAF50;"></i>
+                    <h3>Battery Status</h3>
+                    <h2 style="color: var(--primary-green); margin: 15px 0;">85%</h2>
+                    <p>154 km range remaining</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-tachometer-alt" style="font-size: 52px;"></i>
+                    <h3>Current Speed</h3>
+                    <h2 style="color: var(--primary-green); margin: 15px 0;">45 km/h</h2>
+                    <p>Normal mode</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-thermometer-half" style="font-size: 52px;"></i>
+                    <h3>Temperature</h3>
+                    <h2 style="color: var(--primary-green); margin: 15px 0;">42°C</h2>
+                    <p>Optimal range</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-road" style="font-size: 52px;"></i>
+                    <h3>Total Distance</h3>
+                    <h2 style="color: var(--primary-green); margin: 15px 0;">2,340 km</h2>
+                    <p>Since purchase</p>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="margin-top: 40px; padding: 40px;">
+                <h2 style="margin-bottom: 30px;">Vehicle Information</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div>
+                        <p style="color: var(--text-gray); margin-bottom: 8px;">Model</p>
+                        <p style="color: var(--text-white); font-weight: 600; font-size: 18px;">Ola S1 Pro</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-gray); margin-bottom: 8px;">Registration Number</p>
+                        <p style="color: var(--text-white); font-weight: 600; font-size: 18px;">MH-12-AB-1234</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-gray); margin-bottom: 8px;">Purchase Date</p>
+                        <p style="color: var(--text-white); font-weight: 600; font-size: 18px;">15 Jan 2024</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-gray); margin-bottom: 8px;">Last Service</p>
+                        <p style="color: var(--text-white); font-weight: 600; font-size: 18px;">15 days ago</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-gray); margin-bottom: 8px;">Next Service Due</p>
+                        <p style="color: var(--primary-green); font-weight: 600; font-size: 18px;">In 75 days</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-gray); margin-bottom: 8px;">Warranty Status</p>
+                        <p style="color: var(--primary-green); font-weight: 600; font-size: 18px;">Active (2 yrs left)</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px; display: flex; gap: 20px; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="alert('Service booking feature coming soon!')">
+                        <i class="fas fa-wrench"></i> Book Service
+                    </button>
+                    <button class="btn-secondary" onclick="alert('Real-time tracking feature coming soon!')">
+                        <i class="fas fa-map-marker-alt"></i> Track Location
+                    </button>
+                    <a href="{{ url_for('telemetry.dashboard', vehicle_id=1) }}" class="btn-secondary">
+                        <i class="fas fa-chart-line"></i> View Telemetry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

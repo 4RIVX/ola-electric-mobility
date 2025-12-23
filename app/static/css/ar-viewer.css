@@ -1,0 +1,170 @@
+/* AR Viewer Styles */
+.ar-viewer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.ar-viewer-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.ar-viewer-header h1 {
+    font-size: 42px;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+.model-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.model-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+}
+
+.model-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.model-card.active {
+    border-color: #00d4ff;
+    background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+}
+
+.model-preview {
+    font-size: 64px;
+    margin-bottom: 15px;
+    color: #00d4ff;
+}
+
+.viewer-canvas {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    min-height: 500px;
+}
+
+#ar-canvas {
+    width: 100%;
+    height: 500px;
+    border-radius: 15px;
+}
+
+.ar-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.color-picker {
+    display: flex;
+    gap: 15px;
+}
+
+.color-option {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+}
+
+.color-option:hover {
+    transform: scale(1.2);
+}
+
+.color-option.active {
+    border-color: white;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+.color-option.black { background: #000; }
+.color-option.white { background: #fff; border: 2px solid #ccc; }
+.color-option.red { background: #e74c3c; }
+.color-option.blue { background: #3498db; }
+.color-option.silver { background: #bdc3c7; }
+
+.ar-control-btn {
+    background: #00d4ff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.ar-control-btn:hover {
+    background: #00b8e6;
+    transform: translateY(-2px);
+}
+
+.ar-mode-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.ar-mode-btn:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+.model-info {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    max-width: 300px;
+}
+
+.model-info-item {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.ar-instructions {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+    font-size: 16px;
+}
