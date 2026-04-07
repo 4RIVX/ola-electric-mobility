@@ -2,7 +2,7 @@
 
 <br/>
 
-```
+
 
 ###  OLA ELECTRIC MOBILITY Platform — Powered by AI · IoT · Blockchain
 
@@ -262,20 +262,6 @@ User ──────────────── Vehicle ──────
 
 <br/>
 
-## 🔌 API Reference
-
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| `GET` | `/api/vehicles` | List all vehicles | ✅ |
-| `GET` | `/api/telemetry/<vehicle_id>` | Latest telemetry snapshot | ✅ |
-| `POST` | `/ai/recommend` | Get ML vehicle recommendation | ❌ |
-| `GET` | `/charging/` | List operational charging stations | ❌ |
-| `POST` | `/charging/book` | Book a charging slot | ✅ |
-| `GET` | `/telemetry/dashboard/<id>` | Live telemetry dashboard | ✅ |
-| `GET` | `/admin/` | Admin analytics panel | 🔐 Admin |
-
-<br/>
-
 ## 🧠 AI Recommendation Engine
 
 The recommender uses a **weighted multi-criteria scoring algorithm**:
@@ -367,18 +353,6 @@ ola-electric/vehicles/{vehicle_id}/alerts
 
 <br/>
 
-## 🌍 Deployment
-
-### Production with Gunicorn + Nginx
-
-```bash
-# Install production deps
-pip install gunicorn eventlet
-
-# Run with Gunicorn (WebSocket-compatible)
-gunicorn --worker-class eventlet -w 1 run:app --bind 0.0.0.0:8000
-```
-
 ### Environment Checklist
 - [ ] Set `DATABASE_URL` to PostgreSQL connection string
 - [ ] Set strong `SECRET_KEY` and `JWT_SECRET_KEY`
@@ -414,7 +388,7 @@ Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information
 **Arivumathi S**
 
 [![GitHub](https://img.shields.io/badge/GitHub-4RIVX-181717?style=for-the-badge&logo=github)](https://github.com/4RIVX)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/arivumathimr)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/arivumathi-s)
 
 <br/>
 
