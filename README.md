@@ -385,7 +385,8 @@ Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information
 
 ## 👤 Author
 
-**Arivumathi S**
+**Arivumathi S-**
+**SNS College Of Technology**
 
 [![GitHub](https://img.shields.io/badge/GitHub-4RIVX-181717?style=for-the-badge&logo=github)](https://github.com/4RIVX)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/arivumathi-s)
